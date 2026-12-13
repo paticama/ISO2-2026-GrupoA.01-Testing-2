@@ -30,10 +30,25 @@ Base package: `es.universidad.scholarship`
 5. **Return Type of `determineScholarship`**:
    The shared specification listed `ScholarshipCategory` as the return type while defining the enum as `ScholarshipType`; `ScholarshipType` is used for type consistency.
 
-## Building with Maven
+## Building and Testing with Maven
 
 ```bash
-mvn clean compile
+mvn clean test
 ```
 
-The `pom.xml` includes `junit-jupiter`, `maven-surefire-plugin`, and `jacoco-maven-plugin` preconfigured for the subsequent test implementation phase (Step 3).
+Reports generated after `mvn test`:
+- Test results (Surefire): `target/surefire-reports/`
+- Coverage (JaCoCo): `target/site/jacoco/index.html`
+
+## Step 3 - JUnit tests (Pair 1)
+
+Step 3 (JUnit 5 implementation, Surefire & JaCoCo) was done by Pair 1: Antonio Natán Fechete Carpea & Patricia Camacho Rivallo on branch `hotfix/junit-tests` (created from `develop`), implementing every test case of Pair 3's Step 2 design document (`ISO2-2026-GrupoA01-Testing-P2.pdf`).
+
+| Test class | Target units | Tests | Design sections covered |
+|---|---|---:|---|
+| `StudentProfileTest.java` | **U1** (`StudentProfile`) | 3 | Sec. 4, 6 & 7 (`P1`, `P2`, `P3`) |
+| `ScholarshipTypeTest.java` | **U8** (`ScholarshipType`) | 4 | Sec. 4, 6 & 7 (`values()`, `valueOf` valid/lowercase/null) |
+| `ScholarshipServiceTest.java` | **U2–U7** (`ScholarshipService`) | 232 | Sec. 4 (U2 boundaries + `S-01..S-10`), Sec. 6 (`TC-U2..TC-U7` + delegation), Sec. 7 (`TC-PW2`, U3, `TC-PW4`, `TC-PW5`, U6, `TC-PW7`), Sec. 8 (`DC-01..DC-12`), Sec. 9 (`MC-01..MC-22`) |
+
+**Results (`mvn clean test`):** **239 tests run, 0 failures, 0 errors**.  
+**JaCoCo coverage:** **92.0%** instructions (`263/286`), **100%** branches (`48/48`), **92.3%** lines (`60/65`), and **100%** instructions, branches, and lines across `StudentProfile`, `ScholarshipType`, and `ScholarshipService` (only `ScholarshipApplication.main` remains uncovered as entry-point wiring, excluded from the test design).
